@@ -6,6 +6,14 @@ Writes 16-bit mono 22050 Hz WAVs into sounds/:
   win.wav      — short ascending arpeggio (~0.5s)
 
 Run from the repo root:  python scripts/make_sounds.py
+
+After regenerating the WAVs, also regenerate the OGG versions — the web
+build (pygbag) refuses WAV files unless a matching *-pygbag.ogg exists,
+and the GitHub runner has no ffmpeg to convert them itself:
+
+  ffmpeg -i sounds/eat.wav      -ac 1 -r 22000 sounds/eat-pygbag.ogg
+  ffmpeg -i sounds/gameover.wav -ac 1 -r 22000 sounds/gameover-pygbag.ogg
+  ffmpeg -i sounds/win.wav      -ac 1 -r 22000 sounds/win-pygbag.ogg
 """
 
 import math
